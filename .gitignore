@@ -11,3 +11,6 @@ reports/
 *.zip
 .env
 .secrets/
+outputs/
+.venv-infer/
+*.safetensors

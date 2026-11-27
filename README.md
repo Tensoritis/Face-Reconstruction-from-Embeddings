@@ -7,6 +7,7 @@ A 1.48M-parameter CNN that rebuilds a 128x128 face from **158 numbers**: a 128-D
 ![First six test faces and their reconstructions](docs/images/1_test_faces.png)
 
 ## Contents
+- [Try it on your own photo](#try-it-on-your-own-photo)
 - [Test results](#test-results)
 - [How it works](#how-it-works)
 - [What goes into the input](#what-goes-into-the-input)
@@ -17,6 +18,35 @@ A 1.48M-parameter CNN that rebuilds a 128x128 face from **158 numbers**: a 128-D
 - [Reproduce](#reproduce)
 - [Limitations](#limitations)
 - [Data and responsible use](#data-and-responsible-use)
+
+## Try it on your own photo
+
+Weights: [TensoritisOrg/Facembed-1.5m](https://huggingface.co/TensoritisOrg/Facembed-1.5m) on Hugging Face. They download automatically on first use.
+
+```bash
+git clone https://github.com/kenedii/Face-Reconstruction-from-Embeddings.git
+cd Face-Reconstruction-from-Embeddings
+
+# Linux / macOS
+bash scripts/setup_inference.sh
+.venv-infer/bin/python scripts/reconstruct.py photo.jpg
+```
+
+```powershell
+# Windows (install CMake and Visual Studio C++ Build Tools first, dlib needs them)
+powershell -ExecutionPolicy Bypass -File scripts\setup_inference.ps1
+.\.venv-infer\Scripts\python.exe scripts\reconstruct.py photo.jpg
+```
+
+| Output in `outputs/` | What it is |
+|---|---|
+| `photo_compare.png` | Aligned crop next to the reconstruction |
+| `photo_recon.png` | Reconstruction only (128x128) |
+| `photo.npy` | The 158 numbers |
+
+You can pass several photos or a folder. Passing a saved `.npy` rebuilds the face from the 158 numbers alone. Use `--aligned` for original `img_align_celeba` files, `--weights file.safetensors` for local weights and `--cpu` to skip the GPU.
+
+Other photos are automatically cropped to the CelebA layout first. The test results above were measured on CelebA only, so expect weaker results on other photos. This script has not yet been run end to end with the real face models. InsightFace downloads its `buffalo_l` models on first use; check [its terms](https://github.com/deepinsight/insightface) before any commercial use. Only use photos you have permission to use.
 
 ## Test results
 
@@ -213,14 +243,14 @@ The model, training and evaluation code in `face_reconstruction/v3/` is unchange
 ```
 face_reconstruction/        data download, manifest and dlib preparation
 face_reconstruction/v3/     caching, models, losses, training, evaluation, sweeps
-scripts/                    prepare_celeba.sh, v3/queue_v3.sh
+scripts/                    reconstruct.py + setup, prepare_celeba.sh, v3/queue_v3.sh
 configs/v3/                 exact experiment configs
 results/                    saved metrics, histories, metadata, stage winners
-tests/                      smoke test
+tests/                      pipeline smoke test, alignment tests
 docs/images/                figures
 ```
 
-Model checkpoints and datasets are not included.
+Datasets and model weights are not stored here. The weights are on [Hugging Face](https://huggingface.co/TensoritisOrg/Facembed-1.5m).
 
 ## Limitations
 
@@ -231,6 +261,8 @@ Model checkpoints and datasets are not included.
 - Many comparisons use a single seed, as marked on the figures.
 
 ## Data and responsible use
+
+The code is licensed under [GPL-3.0](LICENSE). That license does not grant rights to CelebA photos shown here or to third-party pretrained models.
 
 Face examples come from [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) (Liu et al., *Deep Learning Face Attributes in the Wild*, ICCV 2015), shown to document this research. The dataset page states it is for non-commercial research only, and that the images are not the property of the lab that publishes it. Check the dataset terms before reusing any image from this repository.
 
