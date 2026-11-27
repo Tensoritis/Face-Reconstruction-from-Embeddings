@@ -1,0 +1,16 @@
+{
+  "code_dim": 512,
+  "train_images": 155585,
+  "val_images": 4000,
+  "coverage": {
+    "arcface": 1.0,
+    "dlib128": 1.0,
+    "facenet": 1.0,
+    "clip": 1.0,
+    "dino": 1.0
+  },
+  "scorer": "facenet",
+  "params_decoder": 2905699,
+  "torch": "2.5.1+cu124",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER"
+}

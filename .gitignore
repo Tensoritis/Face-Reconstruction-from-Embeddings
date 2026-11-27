@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+runs/
+reports/
+*.pt
+*.pth
+*.h5
+*.zip
+.env
+.secrets/

@@ -1,0 +1,18 @@
+{
+  "winner": "M0_celeba",
+  "top2": [
+    "M0_celeba"
+  ],
+  "baseline": "M0_celeba",
+  "summary": {
+    "M0_celeba": {
+      "n": 1,
+      "lpips": 0.24789004027843475,
+      "lpips_std": 0.0,
+      "top1": 0.5927161371466069,
+      "top1_std": 0.0,
+      "psnr": 14.642122268676758,
+      "ssim": 0.4783427119255066
+    }
+  }
+}

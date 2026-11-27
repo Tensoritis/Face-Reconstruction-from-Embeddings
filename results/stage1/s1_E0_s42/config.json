@@ -1,0 +1,64 @@
+{
+  "name": "s1_E0_s42",
+  "manifest": "data/manifests/celeba_full_long_v2_usable.jsonl",
+  "cache": "data/cache_v3/celeba",
+  "run_dir": "runs/v3/stage1/s1_E0_s42",
+  "codes": [
+    "dlib128"
+  ],
+  "appearance": false,
+  "attributes": false,
+  "common": [
+    "dlib128",
+    "arcface",
+    "adaface",
+    "facenet",
+    "clip",
+    "dino"
+  ],
+  "pca_dim": null,
+  "learned_encoder": false,
+  "image_size": 64,
+  "decoder": {
+    "base_channels": 256,
+    "residual": true,
+    "film": false,
+    "attention_at": null
+  },
+  "loss": {
+    "l1": 1.0,
+    "lpips": 1.0,
+    "lpips_net": "vgg",
+    "identity": 0.0,
+    "identity_net": "facenet",
+    "gan": 0.0,
+    "fm": 0.0
+  },
+  "gan": {
+    "kind": "none",
+    "start_frac": 0.2,
+    "lr_d": 0.0003,
+    "d_channels": 64,
+    "extra_real": null
+  },
+  "epochs": 12,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "ema": 0.999,
+  "amp": "bf16",
+  "seed": 42,
+  "workers": 4,
+  "patience": 3,
+  "eval_every": 1,
+  "init_from": null,
+  "augment_flip": false,
+  "train_limit": null,
+  "val_limit": 4000,
+  "grad_clip": 10.0,
+  "stage": 1,
+  "arm": "E0"
+}

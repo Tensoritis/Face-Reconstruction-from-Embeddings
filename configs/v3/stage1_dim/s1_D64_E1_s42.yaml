@@ -1,0 +1,26 @@
+name: s1_D64_E1_s42
+arm: D64
+stage: 1
+seed: 42
+manifest: data/manifests/celeba_full_long_v2_usable.jsonl
+cache: data/cache_v3/celeba
+run_dir: runs/v3/stage1/s1_D64_E1_s42
+common:
+- dlib128
+- arcface
+- adaface
+- facenet
+- clip
+- dino
+image_size: 64
+workers: 4
+attributes: false
+codes:
+- arcface
+pca_dim: 64
+loss:
+  l1: 1.0
+  lpips: 1.0
+  lpips_net: vgg
+epochs: 12
+batch_size: 128

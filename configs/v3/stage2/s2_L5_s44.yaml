@@ -1,0 +1,39 @@
+name: s2_L5_s44
+arm: L5
+stage: 2
+seed: 44
+manifest: data/manifests/celeba_full_long_v2_usable.jsonl
+cache: data/cache_v3/celeba
+run_dir: runs/v3/stage2/s2_L5_s44
+common:
+- dlib128
+- arcface
+- adaface
+- facenet
+- clip
+- dino
+image_size: 128
+workers: 4
+attributes: false
+codes:
+- dlib128
+appearance: true
+learned_encoder: false
+loss:
+  lpips_net: vgg
+  identity_net: facenet
+  l1: 1.0
+  lpips: 1.0
+  identity: 0.5
+  gan: 0.5
+  fm: 5.0
+gan:
+  kind: proj
+decoder:
+  base_channels: 256
+  residual: true
+epochs: 30
+batch_size: 32
+betas:
+- 0.5
+- 0.99
